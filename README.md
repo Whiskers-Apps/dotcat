@@ -8,8 +8,6 @@ To install the app you can use cargo:
 cargo install dotcat
 ```
 
-Alternatively you can download from the [releases page](https://github.com/Whiskers-Apps/dotcat/releases)
-
 # Usage
 > [!IMPORTANT] 
 > It's required to run the `set-dir` command to set the location for your dotifles. Also the dots config should be backed up along with your dotfiles repository.
