@@ -44,7 +44,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
             write_config(&config);
 
-            println!("Dots directory set to: {encoded_path}");
+            println!("Dots directory set to {}", &encoded_path.bold());
         }
         cli::Commands::MigrateDir { path } => {
             assert_config(&config);
@@ -67,6 +67,8 @@ fn main() -> Result<(), Box<dyn Error>> {
 
             config.dots_dir = Some(encoded_path.clone());
 
+            write_config(&config);
+
             for dot in config.dots.clone() {
                 let decoded_target_path = decode_path(&dot.target);
                 let new_source_dir = path.clone().join(&dot.id);
@@ -85,9 +87,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 link(&source_path, &decoded_target_path);
             }
 
-            write_config(&config);
-
-            println!("Migrated dots to {}", &encoded_path);
+            println!("Migrated dots to {}", &encoded_path.bold());
         }
         cli::Commands::Add { id, path } => {
             assert_config(&config);
@@ -132,9 +132,9 @@ fn main() -> Result<(), Box<dyn Error>> {
                 fs::create_dir_all(&source_full_path).expect("Failed to create dot dir");
             }
 
-            fs::rename(&full_target_path, &source_full_path).expect("Failed to move content");
-
             add_dot(&dot);
+
+            fs::rename(&full_target_path, &source_full_path).expect("Failed to move content");
 
             link(&source_full_path, &full_target_path);
 
@@ -169,7 +169,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                     .expect("Failed to remove dot directory.");
             }
 
-            println!("Removed [{id}] from dots.");
+            println!("Removed {} from dots.", &id.bold());
         }
         cli::Commands::Rename { id, new_id } => {
             assert_config(&config);
@@ -246,7 +246,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
             link(&full_source_path, &full_target_path);
 
-            println!("Renamed {} to {}", &id, &new_id);
+            println!("Renamed {} to {}", &id.bold(), &new_id.bold());
         }
         cli::Commands::LinkDots {} => {
             assert_config(&config);
